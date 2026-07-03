@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Cars</title>
+</head>
+<body>
+{% block header %}
+    {% include "global/partials/header.html" %}
+{% endblock header %}
+
+{% block input %}{% endblock input %}
+{% include "global/partials/messages.html" %}
+<main>
+    {% block content %}
+        {% include "cars/index.html" %}
+        {% include "cars/car.html" %}
+        {% include "cars/create.html" %}
+        {% include "accounts/user_register.html" %}
+    {% endblock content %}
+</main>
+
+{% block footer %}
+    {% include "global/partials/footer.html" %}
+{% endblock footer %}    
+</body>
+</html>

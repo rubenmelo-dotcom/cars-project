@@ -1,0 +1,18 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+<div class="form-wrapper">
+  <h1 class="title-form form-group">Delete seu anúncio</h1>
+  <div>
+    <h3 class="title-form form-group" >Tem certeza que deseja deletar {{car.brand}} {{car.model}} {{car.factory_year}}?</h3>
+    <img src={{car.photo.url}} alt="">
+  </div>
+  <form method="POST" >
+    {% csrf_token %}
+    <div class="buttons-container">
+      <button type="submit" class="btn btn-danger" >Deletar Carro</button>
+      <a class="btn btn-primary" href="{% url "cars:update" car.pk %}">Cancelar</a>
+    </div>
+  </form>
+  </div>
+{% endblock content %}

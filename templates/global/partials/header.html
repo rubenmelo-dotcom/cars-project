@@ -1,0 +1,41 @@
+{% block header %}
+  <header class="header">
+    <nav>
+      <ul>
+        <li>
+            <a class="header-link" href="{% url "cars:home" %}">
+                <h1>My Cars</h1>
+            </a>
+        </li>
+        {% if user.is_authenticated %}
+        <li>
+          <a class="header-link" href="{% url "cars:home" %}">
+            <h2>Olá "{{user.username}}".</h2>
+          </a>
+        </li>
+        <li>
+            <a class="header-link" href="{% url "cars:create" %}">
+                <h2>Criar anúncio</h2>
+            </a>
+        </li>
+        <li>
+            <a class="header-link" href="{% url "accounts:logout" %}">
+                <h2>Sair</h2>
+            </a>
+        </li>
+        {% else %}
+        <li>
+            <a class="header-link" href="{% url "accounts:register" %}">
+                <h2>Registrar usuário</h2>
+            </a>
+        </li>
+        <li>
+            <a class="header-link" href="{% url "accounts:login" %}">
+                <h2>Logar usuário</h2>
+            </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  {% endblock header %}

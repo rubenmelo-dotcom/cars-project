@@ -1,0 +1,31 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+<div class="form-wrapper">
+  <h1 class="title-form form-group">Crie seu anúncio</h1>
+  <form enctype="multipart/form-data" method="POST" action="{% url 'cars:create' %}">
+  {% csrf_token %}
+    <div class="form-content">
+      {% for field in form %}
+        <div class="mb-3 d-flex flex-column">
+          <label for="{{ field.id_for_label }}" class="form-label fw-bold">
+            {{ field.label }}
+          </label>
+          
+          {{ field }}
+          
+          {% if field.errors %}
+            <div class="text-danger small mt-1">
+              {{ field.errors }}
+            </div>
+          {% endif %}
+          
+          {% if field.help_text %}
+            <div class="help-text">{{ field.help_text }}</div>
+          {% endif %}
+      {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mt-3">Anunciar</button>
+    </form>
+  </div>
+{% endblock content %}
